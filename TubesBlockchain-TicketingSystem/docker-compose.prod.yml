@@ -1,0 +1,7 @@
+include:
+  - docker/db/docker-compose.prod.yml
+  - docker/backend/docker-compose.prod.yml
+  - docker/frontend/docker-compose.prod.yml
+  - docker/smart-contract/docker-compose.prod.yml
+  - docker/minio/docker-compose.prod.yml
+  - docker/dozzle/docker-compose.yml

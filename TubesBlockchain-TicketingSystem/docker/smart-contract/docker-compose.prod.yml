@@ -1,0 +1,27 @@
+services:
+  smart-contract:
+    build:
+      context: ../../smart-contract
+      dockerfile: ../docker/smart-contract/Dockerfile.prod
+      target: production
+    # In production we might not expose the RPC port publicly, but for now we keep it for consistency or internal access if needed
+    # ports:
+    #   - "8545:8545"
+    restart: always
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'test -f /tmp/contracts-deployed && wget -q -O- --post-data=''{"jsonrpc":"2.0","method":"net_version","params":[],"id":1}'' --header=''Content-Type: application/json'' http://localhost:8545 || exit 1',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    networks:
+      - ticketing_network
+
+networks:
+  ticketing_network:
+    name: ticketing_network
+    driver: bridge

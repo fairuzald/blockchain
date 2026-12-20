@@ -1,0 +1,25 @@
+pragma solidity ^0.8.20;
+
+error Unauthorized();
+error EventNotActive();
+error EventDatePassed();
+error EventDateMustBeInFuture();
+error InvalidEventDates();
+error InvalidTierConfiguration();
+error InvalidAccessCode();
+error WithdrawalNotAllowed();
+error NoFundsToWithdraw();
+error InsufficientPayment();
+error TicketAlreadyUsed();
+error CapacityExceeded();
+error InvalidQuantity();
+error NotTicketOwner();
+error NotListed();
+error TicketUsed();
+error EventNotCancelled();
+error RefundAlreadyClaimed();
+error IncorrectEvent();
+error PriceMustMatchOriginal();
+error InvalidOracleData();
+error DataExpired();
+error InvalidSignatureLength();

@@ -1,0 +1,50 @@
+# Stage 1: Dependencies
+FROM node:20-alpine AS deps
+
+WORKDIR /app
+
+# Copy package files
+COPY package.json package-lock.json* ./
+
+# Install dependencies
+RUN npm ci
+
+# Stage 2: Builder
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+# Copy dependencies from deps stage
+COPY --from=deps /app/node_modules ./node_modules
+
+# Copy source code
+COPY . .
+
+# Compile contracts
+RUN npx hardhat compile
+
+# Stage 3: Production
+FROM node:20-alpine AS production
+
+WORKDIR /app
+
+# Install tools for healthcheck and port checking
+RUN apk add --no-cache wget curl netcat-openbsd
+
+# Copy dependencies from deps stage (production only if we prune) -- keeping all for now as hardhat might need them for scripts
+COPY --from=deps /app/node_modules ./node_modules
+
+# Copy compiled artifacts and source
+COPY --from=builder /app/artifacts ./artifacts
+COPY --from=builder /app/cache ./cache
+COPY . .
+
+# Make entrypoint script executable (if we have a different one for prod, otherwise use same)
+RUN chmod +x /app/docker-entrypoint.sh
+
+# Expose Hardhat node port (if running node in prod?)
+# Or just keep it as a utility container for deployments
+EXPOSE 8545
+
+# Start with entrypoint script
+ENTRYPOINT ["/app/docker-entrypoint.sh"]

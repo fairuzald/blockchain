@@ -1,0 +1,19 @@
+services:
+  frontend:
+    build:
+      context: ../../frontend
+      dockerfile: ../docker/frontend/Dockerfile.prod
+      target: runner
+    container_name: ticketing-frontend-prod
+    restart: always
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: production
+    networks:
+      - ticketing_network
+
+networks:
+  ticketing_network:
+    name: ticketing_network
+    driver: bridge

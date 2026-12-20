@@ -1,0 +1,226 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "member",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "timestamp",
+						"type": "uint256"
+					}
+				],
+				"name": "MemberAdded",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "member",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "timestamp",
+						"type": "uint256"
+					}
+				],
+				"name": "MemberRemoved",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "previousOwner",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "OwnershipTransferred",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_member",
+						"type": "address"
+					}
+				],
+				"name": "add",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getOwner",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_member",
+						"type": "address"
+					}
+				],
+				"name": "isAllowed",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_member",
+						"type": "address"
+					}
+				],
+				"name": "remove",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_newOwner",
+						"type": "address"
+					}
+				],
+				"name": "transferOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"author": "Moh Fairuz Alauddin Yahya",
+			"kind": "dev",
+			"methods": {
+				"add(address)": {
+					"params": {
+						"_member": "Address to be added"
+					}
+				},
+				"getOwner()": {
+					"returns": {
+						"_0": "address Current owner of the contract"
+					}
+				},
+				"isAllowed(address)": {
+					"params": {
+						"_member": "Address to check"
+					}
+				},
+				"remove(address)": {
+					"params": {
+						"_member": "Address to be removed"
+					}
+				},
+				"transferOwnership(address)": {
+					"params": {
+						"_newOwner": "Address of the new owner"
+					}
+				}
+			},
+			"title": "Allowlist Contract to manage members allowed to access exclusive newsletter",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"add(address)": {
+					"notice": "Adds an address to the allowlist"
+				},
+				"constructor": {
+					"notice": "Sets deployer as the contract owner"
+				},
+				"getOwner()": {
+					"notice": "Returns the current owner address"
+				},
+				"isAllowed(address)": {
+					"notice": "Checks if an address is in the allowlist"
+				},
+				"remove(address)": {
+					"notice": "Removes an address from the allowlist"
+				},
+				"transferOwnership(address)": {
+					"notice": "Transfers ownership to a new address"
+				}
+			},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"13522057_Skenario2.sol": "Allowlist"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"13522057_Skenario2.sol": {
+			"keccak256": "REDACTED",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://af73d87de80a8cb723f87faaeb03f6785d2fa5c788a2127e115065f997b82cac",
+				"dweb:/ipfs/QmSgSJgespghuHADsCBnkMb3Fr2fkAYNdLvRS6LYgSB8US"
+			]
+		}
+	},
+	"version": 1
+}

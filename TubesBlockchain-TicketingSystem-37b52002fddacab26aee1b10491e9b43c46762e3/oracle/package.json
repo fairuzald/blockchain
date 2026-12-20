@@ -1,0 +1,41 @@
+{
+  "name": "oracle-service",
+  "version": "1.0.0",
+  "description": "Oracle service for blockchain ticketing system using Hono",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "generate-wallet": "tsx scripts/generateOracleWallet.ts",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write \"src/**/*.ts\""
+  },
+  "keywords": [
+    "oracle",
+    "blockchain",
+    "hono",
+    "ethereum"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "ethers": "^6.13.4",
+    "hono": "^4.6.14",
+    "node-cache": "^5.1.2",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/node-cache": "^4.2.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8",
+    "prettier": "^3.4.2",
+    "eslint": "^9.17.0"
+  }
+}

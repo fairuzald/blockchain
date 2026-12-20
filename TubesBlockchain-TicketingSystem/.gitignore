@@ -1,0 +1,18 @@
+.claude/
+
+# Environment variables (sensitive data)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Keep example files
+!.env.example
+!**/.env.example
+
+# Ignore Windows reserved device names
+**/NUL
+**/nul
+frontend/NUL
+backend/nul

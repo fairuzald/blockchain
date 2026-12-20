@@ -1,0 +1,18 @@
+services:
+  dozzle:
+    image: amir20/dozzle:latest
+    container_name: ticketing-dozzle
+    ports:
+      - '${DOZZLE_PORT:-8888}:8080'
+    env_file:
+      - ../../backend/.env
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    restart: unless-stopped
+    networks:
+      - ticketing_network
+
+networks:
+  ticketing_network:
+    name: ticketing_network
+    driver: bridge

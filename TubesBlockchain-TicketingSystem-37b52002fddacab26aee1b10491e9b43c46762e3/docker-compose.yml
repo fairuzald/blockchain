@@ -1,0 +1,5 @@
+include:
+  - docker/db/docker-compose.yml
+  - docker/backend/docker-compose.yml
+  - docker/minio/docker-compose.yml
+  - docker/dozzle/docker-compose.yml
